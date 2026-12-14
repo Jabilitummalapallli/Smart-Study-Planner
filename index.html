@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Study Recommendation System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-top: 7px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #4338ca;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #312e81;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            background: #eef2ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Smart Study Planner</h1>
+
+    <p>Get your personalized study recommendations!</p>
+
+    <form id="studyForm">
+
+        <label>Deep learning Marks</label>
+        <input type="number" name="mark0"
+               min="0" max="30" required>
+
+        <label>Data Visualzation Marks</label>
+        <input type="number" name="mark1"
+               min="0" max="30" required>
+
+        <label>NLP Marks</label>
+        <input type="number" name="mark2"
+               min="0" max="30" required>
+
+        <label>DevOps Marks</label>
+        <input type="number" name="mark3"
+               min="0" max="30" required>
+
+        <label>Daily Study Hours</label>
+        <input type="number" name="hours"
+               min="0.1" max="24" step="0.1" required>
+
+        <button type="submit">
+            Generate Study Plan
+        </button>
+
+    </form>
+
+    <h3>Your Recommendation</h3>
+
+    <pre id="result">Your study plan will appear here.</pre>
+
+</div>
+
+<script>
+
+document.getElementById("studyForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const formData = new FormData(this);
+    const params = new URLSearchParams(formData);
+
+    const result = document.getElementById("result");
+
+    result.textContent = "Generating your study plan...";
+
+    try {
+
+        const response = await fetch("/recommend", {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/x-www-form-urlencoded"
+            },
+            body: params
+        });
+
+        result.textContent = await response.text();
+
+    } catch (error) {
+
+        result.textContent =
+            "Unable to connect to Java server.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
